@@ -1,4 +1,4 @@
-# Using Wireshark to capture SuoraFX USB packets
+# Capturing packets
 
 ## Installation and configuration:
 ### 1. Firstly determine if you can use __usbmon__.
@@ -38,3 +38,27 @@ I don't know how, but I determined it by simply selecting all of them and search
 
 ### 4.
 Now you should be able to capture packets that are sent to device so open Swarm in VM and try to set any preset and if it's succesfully captured, then stop capturing in wireshark and examine data you've just captured.
+
+
+
+
+
+# Analyzing captured data
+
+## Most important information
+
+We're looking for packets that are going from our system to device itself. Therefore you should look for `USB_CONTROL out` packets. These actually send commands to keyboard to set preset etc.
+
+For sending custom specified preset I found out, that `USB_INTERRUPT out` packets are sent, but preceded with special USB_CONTROL message.
+
+Most of the helpful data is placed in _USB URB_ and _URB Setup_ in Wireshark.
+### For example:
+USB_CONTROL messages are consists of bmRequestType, bRequest, wValue, wIndex, wLength and Data Fragment that are placed in URB Setup field.
+I'm reproducing these packets with libusb:
+```
+usb_control_msg(handle, bmRequestType, bRequest, wValue, wIndex, DataFragment, wLength, 0);
+```
+and it looks like this for COLORSHIFT preset:
+```
+usb_control_msg(handle, 0x21, 0x09, 0x0300, 0x03, (char*){0x08, 0x02, 0x08, 0x0A, 0x32, 0x08, 0x00, 0xA9}, 8, 0);
+```
