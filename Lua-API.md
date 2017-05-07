@@ -11,7 +11,7 @@
 
 + __keyboard_update()__
 
-   _takes zero or one argument, which is choosen Preset to set_
+   _takes 0 or 1 argument, which is choosen Preset to set_
 
    + `keyboard_update(Preset.COLORSHIFT)` - sets current preset to colorshift
    + `keyboard_update()` is equivalent for `keyboard_update(Preset.CUSTOM)`
@@ -28,6 +28,17 @@
    + 5 arguments
    > 'keyboard_key(x,y,r,g,b)' sets r,g,b value of choosen x,y key, eg.:
    `keyboard_key(16,7,255,255,0) keyboard_update()`
+
+
++ __keyboard_reset()__
+
+   _takes 0 or 1 argument_
+
+   > 'keyboard_reset(y)' resets one of 8 custom data packets to 0, eg.:
+   `keyboard_reset(0)` - resets left side to not set
+
+   > `keyboard_reset()` resets whole keyboard to 0, so no key is set
+
 
 
 + __ite(a,b,c)__
