@@ -41,3 +41,8 @@ Preset = {
 + __ite(a,b,c)__ - _helper function which is equivalent to widely known_ `( a ? b : c )`
 
    > It means that if __a__ is _true_, then take __b__ value, else take __c__ value.
+
+
+
++ __sleep(x)__ - _pauses code execution for **x** miliseconds_
++ __print(string) / println(string)__ - _prints **string** to log window_
