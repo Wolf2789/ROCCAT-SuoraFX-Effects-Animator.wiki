@@ -1,48 +1,43 @@
-# Lua API
 ### **Implemented Lua environment supports all default Lua libs (math, os etc.) and some custom functions.**
 
 ## Currently implemented API features:
-+ __Preset__
++ __Preset__ - _contains all currently supported presets:_
 
-   _contains all currently supported presets:_
-
-   `Preset = { CUSTOM, WAVE_U, WAVE_D, WAVE_L, WAVE_R, COLORSHIFT }`
-
-
-+ __keyboard_update()__
-
-   _takes 0 or 1 argument, which is choosen Preset to set_
-
-   + `keyboard_update(Preset.COLORSHIFT)` - sets current preset to colorshift
-   + `keyboard_update()` is equivalent for `keyboard_update(Preset.CUSTOM)`
-
-
-+ __keyboard_key()__
-
-   _takes 2 or 5 arguments_
-
-   + 2 arguments
-   > 'keyboard_key(x,y)' returns r,g,b value of choosen x,y key, eg.:
-   `local r,g,b = keyboard_key(x,y)`
-
-   + 5 arguments
-   > 'keyboard_key(x,y,r,g,b)' sets r,g,b value of choosen x,y key, eg.:
-   `keyboard_key(16,7,255,255,0) keyboard_update()`
-
-
-+ __keyboard_reset()__
-
-   _takes 0 or 1 argument_
-
-   > 'keyboard_reset(y)' resets one of 8 custom data packets to 0, eg.:
-   `keyboard_reset(0)` - resets left side to not set
-
-   > `keyboard_reset()` resets whole keyboard to 0, so no key is set
+```
+Preset = {
+ CUSTOM,
+ FULLY_LIT,
+ BREATHING,
+ COLOR_SHIFT,
+ WAVE_UP,
+ WAVE_DOWN,
+ WAVE_LEFT,
+ WAVE_RIGHT,
+ FADE_IN,
+ FADE_OUT,
+ RIPPLE,
+ RAIN,
+ SNAKE,
+ SPIRAL,
+ GAME_OVER,
+ SCANNER,
+ RADAR
+}
+```
 
 
 
-+ __ite(a,b,c)__
++ __keyboard()__ - _1st argument is action you want to perform, the rest of them depends on action._
 
-   _helper function which is equivalent to widely known_ `( a ? b : c )`
+   + `keyboard(SET[, preset = Preset.CUSTOM])` - sets keyboard to specified preset
+   + `keyboard(COLOR, 1..8)` - sets builtin preset color (1 is red, 8 is rainbow)
+   + `keyboard(BRIGHTNESS, 1..50)` - sets keyboard brightness level
+   + `keyboard(SPEED, 0..10)` - sets preset speed (0 is fastest [also glitchy], 10 is slowest)
+   + `keyboard(KEY, x,y [,r,g,b])` - gets or sets keyboard key color to specified one
+   + `keyboard(RESET[, 0..7])` - resets keyboard chunk to zero (all keys in that chunk are turned off)
+
+
+
++ __ite(a,b,c)__ - _helper function which is equivalent to widely known_ `( a ? b : c )`
 
    > It means that if __a__ is _true_, then take __b__ value, else take __c__ value.
